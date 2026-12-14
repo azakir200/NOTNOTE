@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>NOTNOTE — Portail scolaire</title>
+<style>
+:root{
+  --bg:#f3f6fc;--surface:#fff;--surface-2:#f8faff;--ink:#17233c;--muted:#73809a;
+  --line:#e5eaf3;--nav:#101b35;--nav-2:#1b2a4b;--primary:#4169e1;--primary-2:#6c83f5;
+  --teal:#12a995;--teal-soft:#e3f8f3;--blue-soft:#edf1ff;--orange:#e68a3c;--orange-soft:#fff2e6;
+  --red:#cf5262;--red-soft:#fff0f1;--shadow:0 18px 45px rgba(25,42,78,.09);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(65,105,225,.35);outline-offset:2px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+/* Portail */
+#portal{min-height:100vh;padding:42px 22px 60px;background:radial-gradient(circle at 8% 8%,rgba(92,129,255,.30),transparent 28%),radial-gradient(circle at 92% 84%,rgba(18,169,149,.24),transparent 30%),linear-gradient(135deg,#101b35 0%,#17264a 55%,#1b3158 100%);color:#fff}
+.portal-wrap{max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.11em;font-size:1.05rem}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#6e8cff,#18b9a4);box-shadow:0 8px 24px rgba(36,124,211,.35);font-weight:900;font-size:1.25rem;color:white}
+.hero{padding:54px 0 30px;max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(255,255,255,.17);border-radius:99px;background:rgba(255,255,255,.07);font-size:.78rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#b9c8ff}
+.hero h1{font-size:clamp(2.25rem,6vw,4.2rem);line-height:1.06;letter-spacing:-.055em;margin:18px 0 14px}
+.hero h1 span{background:linear-gradient(90deg,#8ea5ff,#55dbc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.04rem;max-width:640px;color:#c4cee2;margin:0}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:25px 0 15px}
+.section-title h2{font-size:1.1rem;margin:0;color:#fff}
+.section-title p{font-size:.83rem;color:#aab8d1;margin:0}
+.role-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.role-card{display:flex;align-items:center;gap:13px;text-align:left;padding:17px;border:1px solid rgba(255,255,255,.12);border-radius:17px;background:rgba(255,255,255,.075);color:#fff;backdrop-filter:blur(8px);transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.role-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.13);border-color:rgba(142,165,255,.65)}
+.role-icon{width:45px;height:45px;flex:none;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.12);font-size:1.4rem}
+.role-card strong{display:block;font-size:.93rem}
+.role-card small{display:block;color:#b1bfd8;font-size:.75rem;margin-top:2px}
+.portal-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.portal-box{border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(255,255,255,.07);padding:20px}
+.portal-box h3{margin:0 0 5px;font-size:1rem}
+.portal-box p{margin:0;color:#b7c4dc;font-size:.84rem}
+.primary-btn,.outline-btn,.soft-btn,.danger-btn{border:0;border-radius:11px;padding:11px 16px;font-weight:800;transition:transform .15s ease,filter .15s ease}
+.primary-btn{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 8px 18px rgba(65,105,225,.2)}
+.primary-btn:hover,.outline-btn:hover,.soft-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.portal-box .primary-btn{margin-top:14px}
+.demo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;margin-top:13px}
+.demo-code{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#e2eaff;font-size:.78rem;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.demo-code code{font:750 .75rem ui-monospace,SFMono-Regular,Consolas,monospace;color:#78e0d0;white-space:nowrap}
+#pbox{max-width:510px;margin:26px auto 0}
+.panel{background:#fff;color:var(--ink);border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.panel .brand{color:var(--ink);margin-bottom:20px}
+.panel h2{font-size:1.45rem;letter-spacing:-.03em;margin:0 0 4px}
+.panel .intro{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.panel label,.card label{display:block;margin:13px 0 6px;font-size:.82rem;font-weight:800;color:#36435d}
+.panel input,.panel select,.card input,.card select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcff;color:var(--ink)}
+.panel input:focus,.panel select:focus,.card input:focus,.card select:focus{outline:3px solid rgba(65,105,225,.13);border-color:#8da2f7}
+.panel .primary-btn{width:100%;margin-top:18px;padding:13px}
+.text-btn{border:0;background:transparent;color:var(--primary);font-weight:800;padding:9px 0;margin-right:16px}
+.form-actions{margin-top:10px}
+.message{padding:11px 13px;border-radius:10px;margin-top:13px;font-size:.84rem;font-weight:650}
+.message.error{background:var(--red-soft);color:var(--red)}
+.message.success{background:var(--teal-soft);color:#087c6e}
+/* Application */
+#app{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;background:var(--nav);color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:5px}
+.sidebar .brand{padding:0 9px 25px}
+.profile{padding:14px 12px;margin-bottom:15px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.055);display:flex;align-items:center;gap:11px}
+.avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#6b83f2,#16b5a0);font-weight:900}
+.profile strong{display:block;font-size:.86rem}
+.profile small{display:block;color:#9eacc7;font-size:.72rem}
+.nav-label{padding:9px 12px 5px;color:#8292b1;font-size:.67rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.sidebar nav{display:grid;gap:5px}
+.sidebar nav button,.logout{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:11px;background:transparent;color:#aebbd3;text-align:left;font-weight:700;font-size:.87rem}
+.sidebar nav button:hover,.logout:hover{background:rgba(255,255,255,.07);color:#fff}
+.sidebar nav button[aria-current="page"]{background:linear-gradient(100deg,#496ce5,#5c7bf0);color:#fff;box-shadow:0 7px 18px rgba(54,85,195,.22)}
+.nav-ico{width:20px;text-align:center;font-size:1rem}
+.sidebar-spacer{flex:1}
+.logout{color:#f0a6ad}
+.content{padding:30px clamp(18px,4vw,48px) 55px;max-width:1450px;width:100%;margin:0 auto}
+.app-header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}
+.breadcrumb{font-size:.76rem;color:var(--muted);font-weight:700}
+.app-header h1{font-size:1.8rem;letter-spacing:-.045em;margin:3px 0 0}
+.header-tag{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:8px 12px;background:#fff;color:#53617b;font-size:.78rem;font-weight:800}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.sub{margin:0 0 20px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:18px}
+.stat-card,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:0 5px 18px rgba(27,44,79,.035)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.82rem;font-weight:750}
+.stat-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:var(--blue-soft);font-size:1.1rem}
+.stat-value{font-size:2.25rem;line-height:1.2;font-weight:900;letter-spacing:-.05em;margin:11px 0 3px;color:var(--ink)}
+.stat-note{font-size:.76rem;color:var(--muted)}
+.card h3{font-size:1rem;margin:0 0 13px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.card-head h3{margin:0}
+.grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row-main{flex:1;min-width:0}
+.row-main strong{display:block;font-size:.86rem}
+.row-main small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+.chip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;background:var(--teal-soft);color:#078675;font-size:.73rem;font-weight:850;white-space:nowrap}
+.chip.warn{background:var(--orange-soft);color:#b96b22}
+.chip.blue{background:var(--blue-soft);color:#4a65cf}
+.empty{padding:15px 0;color:var(--muted);font-size:.86rem}
+.delete-btn{border:0;background:transparent;color:#a4aec0;font-size:.78rem;font-weight:750;padding:6px}
+.delete-btn:hover{color:var(--red)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(135px,1fr));gap:11px;overflow-x:auto}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px;min-height:150px}
+.day h3{font-size:.8rem;color:#52617d;margin:0 0 10px}
+.slot{background:var(--blue-soft);border-left:3px solid var(--primary);border-radius:9px;padding:9px;margin-bottom:8px;font-size:.78rem}
+.slot strong{display:block}.slot small{display:block;color:var(--muted);font-size:.7rem;margin-top:3px}
+.segmented{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.segmented button{border:1px solid var(--line);border-radius:99px;background:#fff;color:#66738e;padding:8px 14px;font-size:.8rem;font-weight:800}
+.segmented button[aria-pressed="true"]{background:var(--blue-soft);border-color:#cdd6ff;color:#3f5fcf}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.btn{border:0;border-radius:10px;background:var(--primary);color:#fff;padding:11px 17px;font-weight:850;margin-top:17px;box-shadow:0 6px 14px rgba(65,105,225,.16)}
+.btn:hover{filter:brightness(1.05)}
+.btn.secondary{background:#edf1ff;color:#405dc6;box-shadow:none}
+.notice{padding:13px 15px;border:1px solid #dce5ff;background:#f4f6ff;border-radius:12px;color:#53658f;font-size:.8rem;margin-bottom:16px}
+.role-note{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+@media(max-width:1000px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}}
+@media(max-width:720px){#app{grid-template-columns:1fr}.sidebar{position:static;height:auto;padding:13px}.sidebar .brand{padding:0 7px 12px}.profile{margin-bottom:8px}.nav-label{display:none}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar nav button{padding:9px;font-size:.78rem}.sidebar-spacer{display:none}.logout{margin-top:5px}.content{padding:23px 15px 40px}.app-header h1{font-size:1.5rem}.header-tag{font-size:.7rem}.portal-bottom{grid-template-columns:1fr}.hero{padding-top:38px}.portal-box{padding:17px}}
+@media(max-width:480px){.role-grid{grid-template-columns:1fr}.role-card{padding:13px}.stats{grid-template-columns:1fr}.demo-list{grid-template-columns:1fr}.panel{padding:22px 18px}.form-grid{grid-template-columns:1fr}.section-title{align-items:start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<section id="portal">
+  <div class="portal-wrap">
+    <div class="brand"><span class="brand-mark">N</span><span>NOTNOTE</span></div>
+    <div class="hero">
+      <span class="eyebrow">✦ Portail scolaire nouvelle génération</span>
+      <h1>La vie scolaire,<br><span>plus simple.</span></h1>
+      <p>Un espace unique pour suivre les notes, les devoirs et l’emploi du temps. Choisissez votre espace ou créez votre compte NOTNOTE.</p>
+    </div>
+    <div class="section-title"><h2>Accéder à votre espace</h2><p>Sélectionnez votre profil pour continuer.</p></div>
+    <div class="role-grid" id="roles"></div>
+    <div class="portal-bottom">
+      <div class="portal-box">
+        <h3>Vous découvrez NOTNOTE ?</h3>
+        <p>Créez votre compte personnel pour retrouver vos informations sur ce navigateur.</p>
+        <button class="primary-btn" id="open-signup">＋ Créer un compte NOTNOTE</button>
+      </div>
+      <div class="portal-box">
+        <h3>Codes d’accès démo</h3>
+        <p>Utilisez le code correspondant à l’espace choisi. Les espaces démo contiennent des données fictives.</p>
+        <div class="demo-list" id="demo-list"></div>
+      </div>
+    </div>
+    <div id="pbox"></div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><span>NOTNOTE</span></div>
+    <div class="profile"><div class="avatar" id="avatar">N</div><div><strong id="who"></strong><small id="who-role"></small></div></div>
+    <div class="nav-label">Espace de travail</div>
+    <nav aria-label="Navigation principale">
+      <button data-v="home"><span class="nav-ico">⌂</span>Vue d’ensemble</button>
+      <button data-v="notes"><span class="nav-ico">▤</span>Notes</button>
+      <button data-v="devoirs"><span class="nav-ico">✓</span>Cahier de textes</button>
+      <button data-v="edt"><span class="nav-ico">▦</span>Emploi du temps</button>
+      <button data-v="create"><span class="nav-ico">＋</span>Espace création</button>
+    </nav>
+    <div class="nav-label">Compte</div>
+    <nav><button data-v="account"><span class="nav-ico">♙</span>Créer un compte NOTNOTE</button></nav>
+    <div class="sidebar-spacer"></div>
+    <button class="logout" id="out"><span class="nav-ico">↪</span>Se déconnecter</button>
+  </aside>
+  <main class="content" id="main"></main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+
+/* CONFIGURATION SUPABASE : remplacez ces deux valeurs par celles de votre projet. */
+const SUPABASE_URL='https://wqgddsdntoyiiqzmsrpi.supabase.co';
+const SUPABASE_PUBLIC_KEY='sb_publishable_MBU4MhnqsjruvULbPz1hOQ_JPTTvC1I';
+const SUPABASE_CONFIGURED=SUPABASE_URL.startsWith('https://') &&
+  !SUPABASE_URL.includes('VOTRE-PROJET') &&
+  SUPABASE_PUBLIC_KEY && !SUPABASE_PUBLIC_KEY.includes('VOTRE_CLE');
+
+const ROLES=[
+  {id:'direction',name:'Direction',icon:'🧭',desc:'Pilotage et suivi',code:'DIRECTION2026'},
+  {id:'profs',name:'Professeurs',icon:'🧑‍🏫',desc:'Suivi pédagogique',code:'PROF2026'},
+  {id:'vs',name:'Vie scolaire',icon:'🎒',desc:'Suivi des élèves',code:'VIESCO2026'},
+  {id:'parents',name:'Parents',icon:'🏡',desc:'Suivi de la famille',code:'PARENT2026'},
+  {id:'acc',name:'Accompagnants',icon:'🤝',desc:'Accompagnement',code:'ACCOMP2026'},
+  {id:'eleves',name:'Élèves',icon:'🎓',desc:'Mon parcours scolaire',code:'ELEVE2026'},
+  {id:'ent',name:'Entreprise',icon:'🏢',desc:'Espace partenaire',code:'ENTREPRISE2026'},
+  {id:'acad',name:'Académie',icon:'🏛️',desc:'Suivi académique',code:'ACADEMIE2026'}
+];
+const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
+const MATS=['Mathématiques','Français','Histoire-Géographie','Anglais','Physique-Chimie','SVT','EPS','Informatique'];
+const DEMO_KEY='notnote_demo_spaces_v3';
+let dbClient=null,signupClient=null,me=null,space=null,view='home',ctab='note',flash='',portalRole=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const roleName=id=>(ROLES.find(r=>r.id===id)||{}).name||id;
+const getRole=id=>ROLES.find(r=>r.id===id);
+function readLocal(key,fallback){try{const x=localStorage.getItem(key);return x?JSON.parse(x):fallback}catch(e){return fallback}}
+function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function isConfigured(){return !!dbClient&&!!signupClient&&SUPABASE_CONFIGURED}
+function setMessage(text,ok=false){const el=$('#msg');if(!el)return;el.textContent=text;el.className='message '+(ok?'success':'error');el.classList.remove('hidden')}
+function configNotice(){return 'La base de données en ligne n’est pas encore configurée. Ajoutez l’URL et la clé publique de votre projet Supabase dans le début du fichier HTML, puis rechargez la page.'}
+
+if(window.supabase&&SUPABASE_CONFIGURED){
+  dbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
+  // Client séparé sans session persistante : créer un autre compte depuis l'application
+  // ne déconnecte pas l'utilisateur actuellement connecté.
+  signupClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY,{
+    auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
+  });
+}
+
+function sampleSpace(){
+  const today=new Date();const date=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+  return {
+    notes:[
+      {id:uid(),mat:'Mathématiques',titre:'Évaluation — fonctions',note:16,sur:20,coef:2,date:date(-5)},
+      {id:uid(),mat:'Français',titre:'Commentaire de texte',note:14.5,sur:20,coef:1,date:date(-2)},
+      {id:uid(),mat:'Anglais',titre:'Compréhension écrite',note:17,sur:20,coef:1,date:date(-1)}
+    ],
+    devoirs:[
+      {id:uid(),mat:'Histoire-Géographie',titre:'Réviser le chapitre 3',date:date(2),fait:false},
+      {id:uid(),mat:'Physique-Chimie',titre:'Exercices — énergie',date:date(4),fait:false},
+      {id:uid(),mat:'Français',titre:'Lire le texte et préparer les questions',date:date(-1),fait:true}
+    ],
+    cours:[
+      {id:uid(),jour:0,debut:'08:00',fin:'09:00',mat:'Mathématiques',salle:'B12'},
+      {id:uid(),jour:0,debut:'09:00',fin:'10:00',mat:'Français',salle:'A04'},
+      {id:uid(),jour:1,debut:'10:00',fin:'11:00',mat:'Anglais',salle:'C02'},
+      {id:uid(),jour:2,debut:'08:00',fin:'10:00',mat:'SVT',salle:'Labo 1'},
+      {id:uid(),jour:3,debut:'13:00',fin:'14:00',mat:'Histoire-Géographie',salle:'A04'},
+      {id:uid(),jour:4,debut:'11:00',fin:'12:00',mat:'Informatique',salle:'Salle info'}
+    ]
+  };
+}
+function saveDemo(){
+  if(!me||!me.isDemo)return;
+  const all=readLocal(DEMO_KEY,{});all[me.username]=space;
+  if(!writeLocal(DEMO_KEY,all))flash='La sauvegarde locale de la démo a échoué.';
+}
+
+function showRoles(){
+  portalRole=null;$('#pbox').innerHTML='';$('#roles').classList.remove('hidden');
+  $('#roles').innerHTML=ROLES.map(r=>`<button class="role-card" data-role="${r.id}"><span class="role-icon">${r.icon}</span><span><strong>${r.name}</strong><small>${r.desc}</small></span></button>`).join('');
+  $('#demo-list').innerHTML=ROLES.map(r=>`<div class="demo-code"><span>${r.name}</span><code>${r.code}</code></div>`).join('');
+  document.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>showLogin(b.dataset.role)));
+}
+function showLogin(id){
+  portalRole=id;$('#roles').classList.add('hidden');const r=getRole(id);
+  $('#pbox').innerHTML=`<section class="panel"><div class="brand"><span class="brand-mark">N</span><span>NOTNOTE</span></div><h2>${r.icon} Espace ${esc(r.name)}</h2><p class="intro">Connectez-vous avec l’adresse e-mail de votre compte NOTNOTE ou utilisez le code démo de cet espace.</p><label for="login-email">Adresse e-mail</label><input id="login-email" type="email" autocomplete="username" placeholder="vous@exemple.com"><label for="login-pass">Mot de passe</label><input id="login-pass" type="password" autocomplete="current-password" placeholder="Votre mot de passe"><button class="primary-btn" id="login-btn">Se connecter</button><div style="text-align:center;color:#8994a8;font-size:.76rem;margin:12px 0">— ou accès de démonstration —</div><label for="demo-input">Code démo · ${esc(r.name)}</label><input id="demo-input" autocomplete="off" placeholder="Saisissez le code démo"><button class="btn secondary" id="demo-btn" style="width:100%;margin-top:11px">Ouvrir la démo</button><div id="msg" class="message hidden" role="alert"></div><div class="form-actions"><button class="text-btn" id="signup-link">Créer un compte</button><button class="text-btn" id="back-link">← Tous les espaces</button></div></section>`;
+  $('#login-btn').onclick=login;$('#demo-btn').onclick=demoLogin;$('#signup-link').onclick=()=>showSignup(id);$('#back-link').onclick=showRoles;
+  ['login-email','login-pass'].forEach(field=>$('#'+field).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
+  $('#demo-input').addEventListener('keydown',e=>{if(e.key==='Enter')demoLogin()});
+}
+function showSignup(selectedRole){
+  portalRole=selectedRole||portalRole;$('#roles').classList.add('hidden');
+  $('#pbox').innerHTML=signupForm('portal',portalRole);
+  $('#signup-submit').onclick=()=>createAccount('portal');
+  $('#signup-back').onclick=()=>portalRole?showLogin(portalRole):showRoles();
+}
+function signupForm(prefix,selectedRole=null){
+  return `<section class="panel"><div class="brand"><span class="brand-mark">N</span><span>NOTNOTE</span></div><h2>Créer un compte NOTNOTE</h2><p class="intro">Vos informations de compte seront enregistrées dans la base de données NOTNOTE.</p><label for="${prefix}-name">Nom complet</label><input id="${prefix}-name" autocomplete="name" placeholder="Prénom et nom"><label for="${prefix}-role">Espace souhaité</label><select id="${prefix}-role">${ROLES.map(r=>`<option value="${r.id}" ${r.id===(selectedRole||'eleves')?'selected':''}>${r.name}</option>`).join('')}</select><label for="${prefix}-user">Nom d’utilisateur</label><input id="${prefix}-user" autocomplete="username" autocapitalize="off" placeholder="prenom.nom"><label for="${prefix}-email">Adresse e-mail</label><input id="${prefix}-email" type="email" autocomplete="email" placeholder="vous@exemple.com"><label for="${prefix}-pass">Mot de passe (8 caractères minimum)</label><input id="${prefix}-pass" type="password" autocomplete="new-password"><label for="${prefix}-confirm">Confirmer le mot de passe</label><input id="${prefix}-confirm" type="password" autocomplete="new-password"><div class="notice" style="margin-top:15px;margin-bottom:0">La création du compte nécessite une connexion à la base Supabase. Une confirmation par e-mail peut être demandée selon les réglages du projet.</div><div id="msg" class="message hidden" role="alert"></div><button class="primary-btn" id="signup-submit">Créer mon compte</button><div class="form-actions"><button class="text-btn" id="signup-back">← Retour</button></div></section>`;
+}
+function normalizedUsername(s){return s.trim().toLowerCase()}
+async function createAccount(prefix){
+  if(!isConfigured())return setMessage(configNotice());
+  const name=$('#'+prefix+'-name').value.trim();
+  const role=$('#'+prefix+'-role').value;
+  const username=normalizedUsername($('#'+prefix+'-user').value);
+  const email=$('#'+prefix+'-email').value.trim().toLowerCase();
+  const password=$('#'+prefix+'-pass').value;
+  const confirmation=$('#'+prefix+'-confirm').value;
+  if(!name)return setMessage('Veuillez saisir votre nom complet.');
+  if(!/^[a-z0-9._-]{3,30}$/.test(username))return setMessage('Le nom d’utilisateur doit contenir 3 à 30 caractères : lettres, chiffres, point, tiret ou tiret bas.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return setMessage('Saisissez une adresse e-mail valide.');
+  if(password.length<8)return setMessage('Le mot de passe doit contenir au moins 8 caractères.');
+  if(password!==confirmation)return setMessage('Les deux mots de passe ne correspondent pas.');
+  const button=$('#signup-submit');button.disabled=true;button.textContent='Création…';
+  try{
+    const {data,error}=await signupClient.auth.signUp({
+      email,password,
+      options:{data:{display_name:name,username,role}}
+    });
+    if(error)throw error;
+    if(!data.user)throw new Error('Le service d’authentification n’a pas retourné de compte.');
+    const confirmationNeeded=!data.session;
+    if(prefix==='portal'){
+      showLogin(role);
+      setMessage(confirmationNeeded?'Compte créé. Consultez votre boîte e-mail et confirmez votre adresse avant de vous connecter.':'Compte créé avec succès. Connectez-vous avec votre adresse e-mail et votre mot de passe.',true);
+    }else{
+      ['name','user','email','pass','confirm'].forEach(field=>{const input=$('#'+prefix+'-'+field);if(input)input.value=''});
+      setMessage(confirmationNeeded?'Compte créé. Un e-mail de confirmation a été envoyé.':'Compte NOTNOTE créé et enregistré dans Supabase.',true);
+    }
+  }catch(error){
+    let message=error.message||'La création du compte a échoué.';
+    if(/username|duplicate key|unique/i.test(message))message='Ce nom d’utilisateur existe déjà. Choisissez-en un autre.';
+    setMessage(message);
+    const current=$('#signup-submit');if(current){current.disabled=false;current.textContent='Créer mon compte'}
+  }
+}
+async function fetchProfile(userId){
+  const {data,error}=await dbClient.from('profiles').select('id,username,display_name,role,created_at').eq('id',userId).single();
+  if(error)throw error;return data;
+}
+async function login(){
+  if(!isConfigured())return setMessage(configNotice());
+  const email=$('#login-email').value.trim().toLowerCase(),password=$('#login-pass').value;
+  if(!email||!password)return setMessage('Saisissez votre adresse e-mail et votre mot de passe.');
+  const button=$('#login-btn');button.disabled=true;button.textContent='Connexion…';
+  try{
+    const {data,error}=await dbClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    const profile=await fetchProfile(data.user.id);
+    if(profile.role!==portalRole){await dbClient.auth.signOut();throw new Error('Ce compte appartient à l’espace « '+roleName(profile.role)+' ». Choisissez cet espace.');}
+    await enter({...profile,email:data.user.email},false);
+  }catch(error){setMessage(error.message||'Connexion impossible. Vérifiez vos identifiants et la configuration de la base.');}
+  finally{const current=$('#login-btn');if(current){current.disabled=false;current.textContent='Se connecter'}}
+}
+function demoLogin(){
+  const code=$('#demo-input').value.trim().toUpperCase(),role=getRole(portalRole);
+  if(!code)return setMessage('Saisissez le code démo affiché sur la page d’accueil.');
+  if(code!==role.code)return setMessage('Code démo incorrect pour cet espace.');
+  enter({id:'demo_'+role.id,username:'demo_'+role.id,display_name:'Utilisateur démo',role:role.id},true);
+}
+function mapGrade(row){return {id:row.id,mat:row.subject,titre:row.title,note:Number(row.grade),sur:Number(row.max_grade),coef:Number(row.coefficient),date:row.grade_date}}
+function mapHomework(row){return {id:row.id,mat:row.subject,titre:row.title,date:row.due_date,fait:row.is_done}}
+function mapCourse(row){return {id:row.id,jour:Number(row.weekday),debut:String(row.start_time).slice(0,5),fin:String(row.end_time).slice(0,5),mat:row.subject,salle:row.room||''}}
+async function loadSpace(userId){
+  const [grades,homework,courses]=await Promise.all([
+    dbClient.from('grades').select('*').eq('user_id',userId).order('grade_date',{ascending:false}),
+    dbClient.from('homework').select('*').eq('user_id',userId).order('due_date',{ascending:true}),
+    dbClient.from('courses').select('*').eq('user_id',userId).order('weekday',{ascending:true}).order('start_time',{ascending:true})
+  ]);
+  if(grades.error)throw grades.error;if(homework.error)throw homework.error;if(courses.error)throw courses.error;
+  return {notes:(grades.data||[]).map(mapGrade),devoirs:(homework.data||[]).map(mapHomework),cours:(courses.data||[]).map(mapCourse)};
+}
+async function enter(account,isDemo){
+  try{
+    if(isDemo){
+      me={...account,isDemo:true};
+      const all=readLocal(DEMO_KEY,{});space=all[account.username]||sampleSpace();
+      if(!all[account.username]){all[account.username]=space;writeLocal(DEMO_KEY,all)}
+    }else{
+      if(!isConfigured())throw new Error(configNotice());
+      me={...account,isDemo:false};space=await loadSpace(account.id);
+    }
+    $('#portal').classList.add('hidden');$('#app').classList.remove('hidden');
+    $('#who').textContent=account.display_name||'Utilisateur';$('#who-role').textContent=roleName(account.role)+(isDemo?' · Démonstration':'');
+    $('#avatar').textContent=(account.display_name||'N').trim().charAt(0).toUpperCase();
+    view='home';flash='';render();
+  }catch(error){
+    me=null;space=null;
+    if(!isDemo&&dbClient)await dbClient.auth.signOut();
+    $('#app').classList.add('hidden');$('#portal').classList.remove('hidden');
+    if(portalRole)showLogin(portalRole);else showRoles();
+    setMessage('Impossible de charger les informations : '+(error.message||'erreur inconnue'));
+  }
+}
+async function restoreSession(){
+  if(!isConfigured())return;
+  try{
+    const {data,error}=await dbClient.auth.getSession();if(error)throw error;
+    if(!data.session)return;
+    const profile=await fetchProfile(data.session.user.id);
+    await enter({...profile,email:data.session.user.email},false);
+  }catch(error){console.warn('Restauration de session NOTNOTE :',error.message)}
+}
+async function logout(){
+  const wasDemo=me&&me.isDemo;
+  if(!wasDemo&&dbClient){const {error}=await dbClient.auth.signOut();if(error)console.warn(error.message)}
+  me=null;space=null;$('#app').classList.add('hidden');$('#portal').classList.remove('hidden');showRoles();
+}
+$('#out').onclick=logout;$('#open-signup').onclick=()=>showSignup(null);
+document.querySelectorAll('.sidebar [data-v]').forEach(button=>button.addEventListener('click',()=>{view=button.dataset.v;flash='';render()}));
+
+function dateLabel(date){if(!date)return 'Date non précisée';try{return new Date(date+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}catch(e){return date}}
+function average(){let total=0,coef=0;space.notes.forEach(n=>{const c=Number(n.coef)||1;total+=Number(n.note)/Number(n.sur)*20*c;coef+=c});return coef?total/coef:null}
+function fmt(value){return value===null?'—':value.toFixed(2).replace('.',',')}
+function heading(title,description){return `<div class="app-header"><div><div class="breadcrumb">NOTNOTE / ${esc(title)}</div><h1>${esc(title)}</h1></div><span class="header-tag"><span class="status-dot"></span>${me.isDemo?'Mode démonstration':'Base de données en ligne'}</span></div><p class="sub">${esc(description||'')}</p>`}
+function notesList(items){
+  if(!items.length)return '<p class="empty">Aucune note enregistrée. Vous pouvez en ajouter dans l’espace création.</p>';
+  return items.map(n=>`<div class="row"><div class="row-main"><strong>${esc(n.titre)}</strong><small>${esc(n.mat)} · Coefficient ${esc(n.coef)} · ${dateLabel(n.date)}</small></div><span class="chip">${String(n.note).replace('.',',')} / ${esc(n.sur)}</span><button class="delete-btn" data-dn="${esc(n.id)}">Supprimer</button></div>`).join('');
+}
+function devoirsList(items){
+  if(!items.length)return '<p class="empty">Aucun devoir enregistré. Ajoutez-en un depuis l’espace création.</p>';
+  return items.map(d=>`<div class="row"><input type="checkbox" style="width:auto" data-f="${esc(d.id)}" ${d.fait?'checked':''} aria-label="Marquer comme terminé"><div class="row-main"><strong>${esc(d.titre)}</strong><small>${esc(d.mat)} · Pour le ${dateLabel(d.date)}</small></div><span class="chip ${d.fait?'':'warn'}">${d.fait?'Terminé':'À faire'}</span><button class="delete-btn" data-dd="${esc(d.id)}">Supprimer</button></div>`).join('');
+}
+function timetable(){
+  return `<div class="week">${DAYS.map((day,index)=>{const lessons=space.cours.filter(c=>c.jour===index).sort((a,b)=>a.debut.localeCompare(b.debut));return `<section class="day"><h3>${day}</h3>${lessons.length?lessons.map(c=>`<div class="slot"><strong>${esc(c.mat)}</strong><small>${esc(c.debut)} – ${esc(c.fin)} · ${esc(c.salle||'Salle à préciser')}</small><button class="delete-btn" data-dc="${esc(c.id)}">Supprimer</button></div>`).join(''):'<p class="empty">Aucun cours</p>'}</section>`}).join('')}</div>`;
+}
+function options(values){return values.map(value=>`<option>${esc(value)}</option>`).join('')}
+function createContent(){
+  const tabs=[['note','Une note'],['devoir','Un devoir'],['cours','Un cours']];let form='';
+  if(ctab==='note')form=`<label for="f1">Matière</label><select id="f1">${options(MATS)}</select><label for="f2">Intitulé</label><input id="f2" placeholder="Ex. : Contrôle — chapitre 4"><div class="form-grid"><div><label for="f3">Note obtenue</label><input id="f3" type="number" min="0" step="0.25" placeholder="15"></div><div><label for="f4">Barème</label><input id="f4" type="number" min="1" value="20"></div><div><label for="f5">Coefficient</label><input id="f5" type="number" min="0.5" step="0.5" value="1"></div><div><label for="f6">Date</label><input id="f6" type="date"></div></div>`;
+  if(ctab==='devoir')form=`<label for="f1">Matière</label><select id="f1">${options(MATS)}</select><label for="f2">Travail à faire</label><input id="f2" placeholder="Ex. : Exercices 4 et 5, page 60"><label for="f6">Date de rendu</label><input id="f6" type="date">`;
+  if(ctab==='cours')form=`<label for="f1">Matière</label><select id="f1">${options(MATS)}</select><div class="form-grid"><div><label for="f7">Jour</label><select id="f7">${DAYS.map((day,index)=>`<option value="${index}">${day}</option>`).join('')}</select></div><div><label for="f2">Salle</label><input id="f2" placeholder="Ex. : B12"></div><div><label for="f3">Début</label><input id="f3" type="time" value="08:00"></div><div><label for="f4">Fin</label><input id="f4" type="time" value="09:00"></div></div>`;
+  return heading('Espace création','Ajoutez les informations scolaires. Elles seront enregistrées dans votre base NOTNOTE.')+`<div class="card" style="max-width:700px"><div class="segmented" role="group" aria-label="Type de contenu">${tabs.map(tab=>`<button data-t="${tab[0]}" aria-pressed="${ctab===tab[0]}">${tab[1]}</button>`).join('')}</div>${form}<div id="create-error" class="message error hidden" role="alert"></div><button class="btn" id="add-content">＋ Ajouter</button>${flash?`<p class="role-note" role="status">${esc(flash)}</p>`:''}</div>`;
+}
+function accountPage(){
+  return heading('Créer un compte NOTNOTE','Enregistrez un nouvel utilisateur dans l’authentification et la table des profils.')+`<div class="card" style="max-width:700px">${signupForm('app')}<p class="role-note">Le nouveau compte est créé dans Supabase sans remplacer votre session actuelle.</p></div>`;
+}
+function render(){
+  document.querySelectorAll('.sidebar [data-v]').forEach(button=>{if(button.dataset.v===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+  let html='',mean=average(),todo=space.devoirs.filter(d=>!d.fait);
+  if(view==='home'){
+    const next=todo.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+    html=heading('Vue d’ensemble','Retrouvez les informations principales de votre espace NOTNOTE.')+`<div class="stats"><div class="stat-card"><div class="stat-top">Moyenne générale <span class="stat-icon">▤</span></div><div class="stat-value">${fmt(mean)}</div><div class="stat-note">Sur 20 · coefficients inclus</div></div><div class="stat-card"><div class="stat-top">Devoirs à faire <span class="stat-icon">✓</span></div><div class="stat-value">${todo.length}</div><div class="stat-note">Sur ${space.devoirs.length} devoir(s) enregistrés</div></div><div class="stat-card"><div class="stat-top">Cours planifiés <span class="stat-icon">▦</span></div><div class="stat-value">${space.cours.length}</div><div class="stat-note">Dans l’emploi du temps</div></div></div><div class="grid-2"><section class="card"><div class="card-head"><h3>Prochains devoirs</h3><span class="chip blue">${next.length} affiché(s)</span></div>${devoirsList(next)}</section><section class="card"><div class="card-head"><h3>Dernières notes</h3><span class="chip">${space.notes.length} au total</span></div>${notesList(space.notes.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3))}</section></div>`;
+  }
+  if(view==='notes')html=heading('Notes','Consultez les évaluations et la moyenne calculée avec les coefficients.')+`<section class="card"><div class="card-head"><h3>Résultats</h3><span class="chip blue">Moyenne : ${fmt(mean)} / 20</span></div>${notesList(space.notes.slice().sort((a,b)=>b.date.localeCompare(a.date)))}</section>`;
+  if(view==='devoirs')html=heading('Cahier de textes','Cochez les devoirs au fur et à mesure de leur réalisation.')+`<section class="card">${devoirsList(space.devoirs.slice().sort((a,b)=>a.date.localeCompare(b.date)))}</section>`;
+  if(view==='edt')html=heading('Emploi du temps','Votre semaine, organisée du lundi au vendredi.')+timetable();
+  if(view==='create')html=createContent();
+  if(view==='account')html=accountPage();
+  $('#main').innerHTML=html;bind();
+  if(view==='account'){$('#signup-submit').onclick=()=>createAccount('app');$('#signup-back').onclick=()=>{view='home';render()}}
+}
+async function deleteRecord(collection,table,id){
+  if(me.isDemo){space[collection]=space[collection].filter(item=>item.id!==id);saveDemo();render();return}
+  const {error}=await dbClient.from(table).delete().eq('id',id).eq('user_id',me.id);
+  if(error){flash='Suppression impossible : '+error.message;render();return}
+  space[collection]=space[collection].filter(item=>item.id!==id);render();
+}
+function bind(){
+  document.querySelectorAll('[data-f]').forEach(box=>box.onchange=async()=>{
+    const id=box.dataset.f,checked=box.checked;
+    if(me.isDemo){space.devoirs.forEach(item=>{if(item.id===id)item.fait=checked});saveDemo();render();return}
+    const {error}=await dbClient.from('homework').update({is_done:checked}).eq('id',id).eq('user_id',me.id);
+    if(error){flash='Mise à jour impossible : '+error.message;render();return}
+    space.devoirs.forEach(item=>{if(item.id===id)item.fait=checked});render();
+  });
+  document.querySelectorAll('[data-dd]').forEach(button=>button.onclick=()=>deleteRecord('devoirs','homework',button.dataset.dd));
+  document.querySelectorAll('[data-dn]').forEach(button=>button.onclick=()=>deleteRecord('notes','grades',button.dataset.dn));
+  document.querySelectorAll('[data-dc]').forEach(button=>button.onclick=()=>deleteRecord('cours','courses',button.dataset.dc));
+  document.querySelectorAll('[data-t]').forEach(button=>button.onclick=()=>{ctab=button.dataset.t;flash='';render()});
+  const add=$('#add-content');if(add)add.onclick=addContent;
+}
+async function addContent(){
+  const value=id=>{const el=$('#'+id);return el?el.value.trim():''};
+  const errorBox=$('#create-error');const fail=message=>{errorBox.textContent=message;errorBox.classList.remove('hidden')};
+  const subject=value('f1'),today=new Date().toISOString().slice(0,10);
+  let collection,table,payload,localItem;
+  if(ctab==='note'){
+    const grade=Number(value('f3').replace(',','.')),maxGrade=Number(value('f4')),coefficient=Number(value('f5'));
+    if(!value('f2'))return fail('Indiquez l’intitulé de la note.');
+    if(!Number.isFinite(grade)||!Number.isFinite(maxGrade)||maxGrade<=0||grade<0||grade>maxGrade)return fail('Saisissez une note valide, comprise entre 0 et le barème.');
+    if(!Number.isFinite(coefficient)||coefficient<=0)return fail('Saisissez un coefficient supérieur à zéro.');
+    const date=value('f6')||today;collection='notes';table='grades';
+    payload={subject,title:value('f2'),grade,max_grade:maxGrade,coefficient,grade_date:date};
+    localItem={mat:subject,titre:value('f2'),note:grade,sur:maxGrade,coef:coefficient,date};
+  }else if(ctab==='devoir'){
+    if(!value('f2'))return fail('Indiquez le travail à faire.');if(!value('f6'))return fail('Choisissez une date de rendu.');
+    collection='devoirs';table='homework';payload={subject,title:value('f2'),due_date:value('f6'),is_done:false};
+    localItem={mat:subject,titre:value('f2'),date:value('f6'),fait:false};
+  }else{
+    if(!value('f3')||!value('f4')||value('f3')>=value('f4'))return fail('L’heure de fin doit être après l’heure de début.');
+    collection='cours';table='courses';payload={subject,weekday:Number(value('f7')),start_time:value('f3'),end_time:value('f4'),room:value('f2')||null};
+    localItem={jour:Number(value('f7')),debut:value('f3'),fin:value('f4'),mat:subject,salle:value('f2')};
+  }
+  const button=$('#add-content');button.disabled=true;button.textContent='Enregistrement…';
+  try{
+    if(me.isDemo){localItem.id=uid();space[collection].push(localItem);saveDemo()}
+    else{
+      const {data,error}=await dbClient.from(table).insert({...payload,user_id:me.id}).select('*').single();
+      if(error)throw error;
+      const mapped=collection==='notes'?mapGrade(data):(collection==='devoirs'?mapHomework(data):mapCourse(data));
+      space[collection].push(mapped);
+    }
+    flash=ctab==='note'?'Note enregistrée dans NOTNOTE.':(ctab==='devoir'?'Devoir enregistré dans NOTNOTE.':'Cours enregistré dans NOTNOTE.');render();
+  }catch(error){
+    errorBox.textContent='Enregistrement impossible : '+(error.message||'erreur inconnue');errorBox.classList.remove('hidden');
+    const current=$('#add-content');if(current){current.disabled=false;current.textContent='＋ Ajouter'}
+  }
+}
+
+showRoles();
+restoreSession();
+})();
+
+</script>
+</body>
+</html>
